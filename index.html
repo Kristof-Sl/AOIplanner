@@ -1,0 +1,2489 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Innovation turn planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#202b5c;--rust:#a8481f;--gold:#d9ab55;--paper:#fbf7ec;--line:#e6dcc3;--ink:#2a211a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.35 'Alegreya Sans',system-ui,sans-serif;color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;background:var(--navy);border-bottom:5px solid var(--rust)}
+h1{font:800 23px Alegreya,Georgia,serif;color:#fff;margin:0 auto 0 0}main{padding:14px 20px}
+button,select,input{font:inherit;color:var(--ink);background:#fff;border:1px solid #cfc1a0;border-radius:6px;padding:4px 8px}
+button{cursor:pointer}button:hover{border-color:var(--rust)}button.on{background:var(--rust);border-color:var(--rust);color:#fff}
+:focus-visible{outline:3px solid var(--gold)}input[type=number]{width:72px}input[type=checkbox]{margin-right:4px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+summary{font:700 17px Alegreya,Georgia,serif;cursor:pointer}
+.grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.f{display:flex;flex-direction:column;font-size:13px;color:#6d6050}
+.wrap{overflow:auto;max-height:calc(100vh - 90px);border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:separate;border-spacing:0;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:center;white-space:nowrap}
+thead th{position:sticky;top:0;height:30px;background:var(--navy);color:#fff;z-index:2;font-weight:700}
+thead tr+tr th{top:30px;background:#2e3b73;font-weight:500;font-size:13px}
+.act{position:sticky;left:0;z-index:1;width:min(390px,68vw);min-width:min(390px,68vw);text-align:left;white-space:normal;background:var(--paper);border-right:3px solid var(--gold)}
+thead .act{z-index:3;background:var(--navy)}
+.act .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:4px}.act select{max-width:100%}
+.tools button{padding:0 8px;font-size:13px}
+td b{display:block;font-size:17px;font-variant-numeric:tabular-nums}td small{display:block;height:16px;font-weight:700}
+.up{color:#2d7a3a}.down{color:#b3261e}td.neg{background:#b3261e;color:#fff}td.neg small{color:#fff}
+.g{border-left:2px solid var(--line)}tr.bad td{background:#fdece7}tr.bad td.neg{background:#b3261e}
+tr.dep .act{border-right:3px dashed #b3261e}.warn{color:#b3261e;font-weight:700}.fork td{background:#eceefa}tr.pass td{border-bottom:4px solid var(--navy)}
+.cmp{max-height:none;margin-bottom:14px}.cmp .act{width:170px;min-width:170px}.cmp td{white-space:normal;vertical-align:top;min-width:200px}.cmp td div{padding:1px 6px}.diff{background:#fff0c7;border-radius:4px;margin-bottom:2px}.cmp .sel td{background:#eceefa}.cmp .sec>*{background:#2e3b73;color:#fff;text-align:left}
+.remind{background:#fff0c7;color:#7a4b00;border-radius:4px;padding:2px 6px;margin-top:4px;font-weight:700}
+tr.done td{background:#e3ead9;color:#55604a}tr.done .act{border-right-color:#5d7f45}tr.done.bad td{background:#f3ddd3}tr.done td.neg{background:#b3261e;color:#fff}
+</style>
+<header><h1>Age of Innovation turn planner</h1><button onclick="cmp.on=!cmp.on;this.textContent=cmp.on?'Back to planner':'Compare scenarios';draw()">Compare scenarios</button><button onclick="save('plan.json',plan)">Export plan</button><button onclick="load('plan')">Import plan</button><button onclick="save('settings.json',C)">Export settings</button><button onclick="load('set')">Import settings</button><button onclick="if(confirm('Discard this plan?')){plan=fresh();draw()}">New plan</button></header><main>
+<div id="app"></div></main>
+<script>
+const DEF={
+ "planning": [
+  {
+   "name": "Desert",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Forest",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 4,
+    "p2": 8,
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Lake",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7,
+    "sail": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Mountain",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7
+   },
+   "income": {
+    "t": 1,
+    "c": 2
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 3
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Plains",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 1,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Swamp",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 3,
+    "p2": 9,
+    "s": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Wasteland",
+   "start": {
+    "t": 4,
+    "c": 15,
+    "p1": 5,
+    "p2": 7,
+    "bk": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  }
+ ],
+ "factions": [
+  {
+   "name": "Blessed",
+   "now": {
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {},
+   "sciPlus": 3
+  },
+  {
+   "name": "Felines",
+   "now": {
+    "B": 1,
+    "M": 1
+   },
+   "income": {},
+   "on": {
+    "city": {
+     "sci": 3,
+     "bk": 1
+    }
+   }
+  },
+  {
+   "name": "Goblins",
+   "now": {
+    "B": 1,
+    "E": 1,
+    "t": 1
+   },
+   "income": {},
+   "on": {
+    "spade": {
+     "c": 2
+    }
+   }
+  },
+  {
+   "name": "Illusionists",
+   "now": {
+    "M": 2
+   },
+   "income": {},
+   "discount": 1,
+   "on": {
+    "power": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Inventors",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Lizards",
+   "now": {
+    "sci": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "Moles",
+   "now": {
+    "E": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "Monks",
+   "now": {
+    "L": 1
+   },
+   "income": {}
+  },
+  {
+   "name": "Navigators",
+   "now": {
+    "L": 3
+   },
+   "income": {}
+  },
+  {
+   "name": "Omar",
+   "now": {
+    "B": 1,
+    "E": 1
+   },
+   "income": {
+    "p": 2,
+    "c": 2
+   }
+  },
+  {
+   "name": "Philosophers",
+   "now": {
+    "B": 2
+   },
+   "income": {},
+   "on": {
+    "comp": {
+     "bk": 1
+    }
+   },
+   "special": "Philosophers: book"
+  },
+  {
+   "name": "Psychics",
+   "now": {
+    "B": 1,
+    "M": 1,
+    "t": 1
+   },
+   "income": {},
+   "special": "Psychics: 5 power"
+  }
+ ],
+ "score": [
+  {
+   "name": "Workshop / Law",
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   },
+   "bonus": [
+    "L",
+    3,
+    {
+     "s": 1
+    }
+   ]
+  },
+  {
+   "name": "Workshop / Banking",
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   },
+   "bonus": [
+    "B",
+    3,
+    {
+     "p": 4
+    }
+   ]
+  },
+  {
+   "name": "Guild / Law",
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   },
+   "bonus": [
+    "L",
+    3,
+    {
+     "bk": 1
+    }
+   ]
+  },
+  {
+   "name": "Guild / Medicine",
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   },
+   "bonus": [
+    "M",
+    4,
+    {
+     "spade": 1
+    }
+   ]
+  },
+  {
+   "name": "School / Banking",
+   "on": {
+    "sc": {
+     "vp": 4
+    }
+   },
+   "bonus": [
+    "B",
+    1,
+    {
+     "c": 1
+    }
+   ]
+  },
+  {
+   "name": "Palace-Univ / Medicine",
+   "on": {
+    "pu": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "M",
+    2,
+    {
+     "t": 1
+    }
+   ]
+  },
+  {
+   "name": "Palace-Univ / Banking",
+   "on": {
+    "pu": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "B",
+    2,
+    {
+     "t": 1
+    }
+   ]
+  },
+  {
+   "name": "Spades / Engineering",
+   "on": {
+    "spade": {
+     "vp": 2
+    }
+   },
+   "bonus": [
+    "E",
+    1,
+    {
+     "c": 1
+    }
+   ]
+  },
+  {
+   "name": "Science levels / Medicine",
+   "on": {
+    "level": {
+     "vp": 1
+    }
+   },
+   "bonus": [
+    "M",
+    3,
+    {
+     "bk": 1
+    }
+   ]
+  },
+  {
+   "name": "City / Engineering",
+   "on": {
+    "city": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "E",
+    4,
+    {
+     "spade": 1
+    }
+   ]
+  },
+  {
+   "name": "Tracks / Engineering",
+   "on": {
+    "track": {
+     "vp": 3
+    }
+   },
+   "bonus": [
+    "E",
+    3,
+    {
+     "s": 1
+    }
+   ]
+  },
+  {
+   "name": "Innovation / Law",
+   "on": {
+    "innov": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "L",
+    2,
+    {
+     "p": 3
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "name": "Workshop 2",
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "School 4",
+   "on": {
+    "sc": {
+     "vp": 4
+    }
+   }
+  },
+  {
+   "name": "Border workshop 3",
+   "on": {
+    "border": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Guild 3",
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   }
+  }
+ ],
+ "bonus": [
+  {
+   "name": "River workshop +2, reach +1",
+   "now": {},
+   "income": {},
+   "on": {
+    "river": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "Scholar: send +2",
+   "now": {},
+   "income": {
+    "s": 1
+   },
+   "on": {
+    "send": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "Guild +3",
+   "now": {},
+   "income": {
+    "p": 3
+   },
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Pass: Palace/Univ 4",
+   "now": {},
+   "income": {
+    "t": 1
+   },
+   "pass": [
+    [
+     "pa",
+     4
+    ],
+    [
+     "un",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Special spade",
+   "now": {},
+   "income": {
+    "bk": 1
+   },
+   "special": "Bonus tile: 1 spade"
+  },
+  {
+   "name": "Special bridge",
+   "now": {},
+   "income": {
+    "bk": 1
+   },
+   "special": "Special: bridge"
+  },
+  {
+   "name": "Special +1 level",
+   "now": {},
+   "income": {
+    "t": 2
+   },
+   "special": "Special: +1 level"
+  },
+  {
+   "name": "Pass: level per School",
+   "now": {},
+   "income": {
+    "c": 4
+   },
+   "pass": [
+    [
+     "sc",
+     0,
+     "sci"
+    ]
+   ]
+  },
+  {
+   "name": "4 power + 2 coins",
+   "now": {},
+   "income": {
+    "p": 4,
+    "c": 2
+   }
+  },
+  {
+   "name": "6 coins",
+   "now": {},
+   "income": {
+    "c": 6
+   }
+  }
+ ],
+ "competency": [
+  {
+   "name": "Tool + level",
+   "now": {},
+   "income": {
+    "t": 1,
+    "sci": 1
+   }
+  },
+  {
+   "name": "3 VP + 2 coins",
+   "now": {},
+   "income": {
+    "vp": 3,
+    "c": 2
+   }
+  },
+  {
+   "name": "Book + 1 power",
+   "now": {},
+   "income": {
+    "bk": 1,
+    "p": 1
+   }
+  },
+  {
+   "name": "Once: tool, 5 VP, 2 coins",
+   "now": {
+    "t": 1,
+    "vp": 5,
+    "c": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "2 free spades (use Terraform)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Annexes",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Special: 4 power",
+   "now": {},
+   "income": {},
+   "special": "Special: 4 power"
+  },
+  {
+   "name": "Send scholar +2",
+   "now": {},
+   "income": {},
+   "on": {
+    "send": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "Border workshop +3",
+   "now": {},
+   "income": {},
+   "on": {
+    "border": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Neutral Tower",
+   "now": {},
+   "income": {
+    "p": 2,
+    "c": 2
+   }
+  },
+  {
+   "name": "Pass: 2 VP per city",
+   "now": {},
+   "income": {},
+   "pass": [
+    [
+     "city",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Pass: VP = lowest science",
+   "now": {},
+   "income": {},
+   "pass": [
+    [
+     "low",
+     1
+    ]
+   ]
+  }
+ ],
+ "palace": [
+  {
+   "name": "1. 5 power, special 2 tools",
+   "now": {},
+   "income": {
+    "p": 5
+   },
+   "special": "Special: 2 tools"
+  },
+  {
+   "name": "2. Special 2 spades",
+   "now": {},
+   "income": {},
+   "special": "Palace: 2 spades"
+  },
+  {
+   "name": "3. Downgrade School",
+   "now": {},
+   "income": {
+    "p": 2
+   },
+   "special": "Special: School to Guild"
+  },
+  {
+   "name": "4. Free Guild upgrade",
+   "now": {},
+   "income": {
+    "p": 2
+   },
+   "special": "Special: free Guild upgrade"
+  },
+  {
+   "name": "5. Free Competency",
+   "now": {},
+   "income": {
+    "p": 4
+   }
+  },
+  {
+   "name": "6. Special +2 levels",
+   "now": {},
+   "income": {
+    "p": 2,
+    "bk": 1
+   },
+   "special": "Special: +2 levels"
+  },
+  {
+   "name": "7. Pass: School 3",
+   "now": {},
+   "income": {
+    "p": 4
+   },
+   "pass": [
+    [
+     "sc",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "8. City at power 6",
+   "now": {},
+   "income": {
+    "c": 2,
+    "p": 2,
+    "t": 1
+   }
+  },
+  {
+   "name": "9. Flight",
+   "now": {},
+   "income": {
+    "s": 1
+   }
+  },
+  {
+   "name": "10. 12 power, 2 books",
+   "now": {
+    "p": 12,
+    "bk": 2
+   },
+   "income": {
+    "c": 6
+   }
+  },
+  {
+   "name": "11. Free City tile",
+   "now": {},
+   "income": {
+    "t": 1
+   }
+  },
+  {
+   "name": "12. Workshop +2",
+   "now": {},
+   "income": {
+    "p": 8
+   },
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "13. Special book + 3 coins",
+   "now": {},
+   "income": {},
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   },
+   "special": "Special: book + 3 coins"
+  },
+  {
+   "name": "14. 2 Sailing",
+   "now": {},
+   "income": {
+    "p": 6
+   }
+  },
+  {
+   "name": "15. Spades, bridges, books",
+   "now": {
+    "bk": 2
+   },
+   "income": {
+    "p": 6
+   }
+  },
+  {
+   "name": "16. Free Guild placement",
+   "now": {},
+   "income": {
+    "p": 2,
+    "bk": 1
+   }
+  },
+  {
+   "name": "17. 10 VP",
+   "now": {
+    "vp": 10
+   },
+   "income": {
+    "p": 2
+   }
+  }
+ ],
+ "innovation": [
+  {
+   "name": "Deus Ex Machina",
+   "now": {
+    "bk": 1,
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {},
+   "special": "Deus Ex: 1 spade"
+  },
+  {
+   "name": "Trading Routes",
+   "now": {},
+   "income": {},
+   "pass": [
+    [
+     "gu",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Professors",
+   "now": {},
+   "income": {},
+   "special": "Special: Professors"
+  },
+  {
+   "name": "Architecture (add levels by hand)",
+   "now": {
+    "vp": 10
+   },
+   "income": {}
+  },
+  {
+   "name": "Census (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Colleges",
+   "now": {},
+   "income": {},
+   "each": [
+    "sc",
+    5
+   ]
+  },
+  {
+   "name": "Communications (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "League of Cities",
+   "now": {},
+   "income": {},
+   "each": [
+    "city",
+    5
+   ]
+  },
+  {
+   "name": "Libraries (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Sewerage",
+   "now": {},
+   "income": {},
+   "each": [
+    "ws",
+    2
+   ]
+  },
+  {
+   "name": "Steam Power",
+   "now": {
+    "s": 1
+   },
+   "income": {}
+  },
+  {
+   "name": "Steel (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Neutral Workshop",
+   "now": {},
+   "income": {
+    "t": 3
+   }
+  },
+  {
+   "name": "Neutral Guild",
+   "now": {},
+   "income": {
+    "c": 5
+   }
+  },
+  {
+   "name": "Neutral School",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Neutral University",
+   "now": {},
+   "income": {
+    "vp": 2
+   }
+  },
+  {
+   "name": "Neutral Palace",
+   "now": {},
+   "income": {
+    "p": 4
+   }
+  },
+  {
+   "name": "Neutral Monument",
+   "now": {
+    "vp": 7
+   },
+   "income": {}
+  }
+ ],
+ "city": [
+  {
+   "name": "4 VP, 3 tools",
+   "now": {
+    "vp": 4,
+    "t": 3
+   },
+   "income": {}
+  },
+  {
+   "name": "5 VP, 2 books",
+   "now": {
+    "vp": 5,
+    "bk": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "8 VP, 8 power",
+   "now": {
+    "vp": 8,
+    "p": 8
+   },
+   "income": {}
+  },
+  {
+   "name": "5 VP, 2 spades",
+   "now": {
+    "vp": 5
+   },
+   "income": {}
+  },
+  {
+   "name": "6 VP, 6 coins",
+   "now": {
+    "vp": 6,
+    "c": 6
+   },
+   "income": {}
+  },
+  {
+   "name": "8 VP, scholar",
+   "now": {
+    "vp": 8,
+    "s": 1
+   },
+   "income": {}
+  },
+  {
+   "name": "7 VP, all levels",
+   "now": {
+    "vp": 7,
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {}
+  }
+ ],
+ "actions": [
+  {
+   "name": "Power: bridge",
+   "cost": {
+    "pp": 3
+   },
+   "gain": {},
+   "once": true
+  },
+  {
+   "name": "Power: scholar",
+   "cost": {
+    "pp": 3
+   },
+   "gain": {
+    "s": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Power: 2 tools",
+   "cost": {
+    "pp": 4
+   },
+   "gain": {
+    "t": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Power: 7 coins",
+   "cost": {
+    "pp": 4
+   },
+   "gain": {
+    "c": 7
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 5 power",
+   "cost": {
+    "bk": 1
+   },
+   "gain": {
+    "p": 5
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 2 levels",
+   "cost": {
+    "bk": 1
+   },
+   "gain": {
+    "sci": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 6 coins",
+   "cost": {
+    "bk": 2
+   },
+   "gain": {
+    "c": 6
+   },
+   "once": true
+  },
+  {
+   "name": "Book: Workshop to Guild",
+   "cost": {
+    "bk": 2
+   },
+   "gain": {
+    "ws": -1,
+    "gu": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 2 VP per Guild (add VP)",
+   "cost": {
+    "bk": 2
+   },
+   "gain": {},
+   "once": true
+  },
+  {
+   "name": "Special: 2 tools",
+   "cost": {},
+   "gain": {
+    "t": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Special: 4 power",
+   "cost": {},
+   "gain": {
+    "p": 4
+   },
+   "once": true
+  },
+  {
+   "name": "Special: +1 level",
+   "cost": {},
+   "gain": {
+    "sci": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Special: +2 levels",
+   "cost": {},
+   "gain": {
+    "sci": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Special: bridge",
+   "cost": {},
+   "gain": {},
+   "once": true
+  },
+  {
+   "name": "Special: Professors",
+   "cost": {},
+   "gain": {
+    "s": 1,
+    "vp": 3
+   },
+   "once": true
+  },
+  {
+   "name": "Special: book + 3 coins",
+   "cost": {},
+   "gain": {
+    "bk": 1,
+    "c": 3
+   },
+   "once": true
+  },
+  {
+   "name": "Special: free Guild upgrade",
+   "cost": {},
+   "gain": {
+    "ws": -1,
+    "gu": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Special: School to Guild",
+   "cost": {},
+   "gain": {
+    "sc": -1,
+    "gu": 1,
+    "vp": 3,
+    "t": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Psychics: 5 power",
+   "cost": {},
+   "gain": {
+    "p": 5
+   },
+   "once": true
+  },
+  {
+   "name": "Philosophers: book",
+   "cost": {},
+   "gain": {
+    "bk": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Moles: tunnel",
+   "cost": {
+    "t": 1
+   },
+   "gain": {
+    "vp": 4
+   },
+   "once": false
+  },
+  {
+   "name": "Flight",
+   "cost": {
+    "s": 1
+   },
+   "gain": {
+    "vp": 5
+   },
+   "once": false
+  }
+ ],
+ "spadeSources": [
+  {
+   "name": "Tools only",
+   "cost": {},
+   "gain": {},
+   "once": false
+  },
+  {
+   "name": "Power: 1 spade",
+   "cost": {
+    "pp": 4
+   },
+   "gain": {
+    "free": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Power: 2 spades",
+   "cost": {
+    "pp": 6
+   },
+   "gain": {
+    "free": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 3 spades",
+   "cost": {
+    "bk": 3
+   },
+   "gain": {
+    "free": 3
+   },
+   "once": true
+  },
+  {
+   "name": "Bonus tile: 1 spade",
+   "cost": {},
+   "gain": {
+    "free": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Palace: 2 spades",
+   "cost": {},
+   "gain": {
+    "free": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Deus Ex: 1 spade",
+   "cost": {},
+   "gain": {
+    "free": 1
+   },
+   "once": true
+  },
+  {
+   "name": "City / Competency: 2 free",
+   "cost": {},
+   "gain": {
+    "free": 2
+   },
+   "once": false
+  },
+  {
+   "name": "Science bonus spades",
+   "cost": {},
+   "gain": {
+    "free": 1
+   },
+   "once": false
+  }
+ ],
+ "conversions": [
+  {
+   "name": "5 power → scholar",
+   "cost": {
+    "pp": 5
+   },
+   "gain": {
+    "s": 1
+   },
+   "once": false
+  },
+  {
+   "name": "5 power → book",
+   "cost": {
+    "pp": 5
+   },
+   "gain": {
+    "bk": 1
+   },
+   "once": false
+  },
+  {
+   "name": "3 power → tool",
+   "cost": {
+    "pp": 3
+   },
+   "gain": {
+    "t": 1
+   },
+   "once": false
+  },
+  {
+   "name": "1 power → coin",
+   "cost": {
+    "pp": 1
+   },
+   "gain": {
+    "c": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Scholar → tool",
+   "cost": {
+    "s": 1
+   },
+   "gain": {
+    "t": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Tool → coin",
+   "cost": {
+    "t": 1
+   },
+   "gain": {
+    "c": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Book → coin",
+   "cost": {
+    "bk": 1
+   },
+   "gain": {
+    "c": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Sacrifice power",
+   "cost": {},
+   "gain": {
+    "sac": 1
+   },
+   "once": false
+  }
+ ],
+ "sciencePower": {
+  "3": 1,
+  "5": 2,
+  "7": 2,
+  "12": 3
+ },
+ "scienceIncome": {
+  "B": {
+   "c": 3
+  },
+  "L": {
+   "p": 6
+  },
+  "E": {
+   "t": 1
+  },
+  "M": {
+   "vp": 3
+  }
+ }
+},DIS={B:'Banking',L:'Law',E:'Engineering',M:'Medicine'},BLD=['ws','gu','sc','pa','un'];
+const NM={vp:'VP',t:'Tools',c:'Coins',s:'Scholars',p1:'Power I',p2:'Power II',p3:'Power III',bB:'Banking books',bL:'Law books',bE:'Eng. books',bM:'Med. books',B:'Banking',L:'Law',E:'Engineering',M:'Medicine',key:'Free keys',city:'Cities',sail:'Sailing',terra:'Terraform step',ws:'Workshops',gu:'Guilds',sc:'Schools',pa:'Palace',un:'University',placed:'Scholars placed'};
+const TYPES={terraform:'Terraform / build',upgrade:'Upgrade building',act:'Power / Book / Special',scholar:'Send scholar',track:'Sailing / Terraforming',innov:'Innovation',city:'Found city',tile:'Gain a tile',convert:'Convert',event:'Event / adjustment',pass:'Pass (end round)'};
+const fresh=()=>({mode:'setup',planning:0,faction:0,bonus:0,score:[0,2,4,5,9,11],final:0,adj:'',mid:{round:1},steps:[]});
+let C=DEF,plan=fresh();
+try{const x=JSON.parse(localStorage.aoi);C=x.C;plan=x.plan}catch(e){}
+const parse=s=>Object.fromEntries([...(s||'').matchAll(/([A-Za-z0-9]+)\s*([+-]\d+)/g)].map(m=>[m[1],+m[2]]));
+const P=()=>C.planning[plan.planning],F=()=>C.factions[plan.faction],clone=o=>JSON.parse(JSON.stringify(o));
+const sources=S=>[F(),C.score[plan.score[S.round-1]],S.round==6&&C.final[plan.final],C.bonus[S.bonus],...S.held.map(h=>C[h[0]][h[1]])].filter(Boolean);
+function fire(S,ev,n,x){for(const s of sources(S))if(s.on&&s.on[ev])apply(S,s.on[ev],x,n)}
+function power(S,n){let a=Math.min(n,S.p1);S.p1-=a;S.p2+=a;let b=Math.min(n-a,S.p2);S.p2-=b;S.p3+=b}
+function level(S,d,n,x){let u=0;while(n-->0&&S[d]<12){if(S[d]==7){if(S.key<1){x.note.push(DIS[d]+' stops at 7: no free key');break}S.key--}S[d]++;u++;power(S,C.sciencePower[S[d]]||0)}if(u)fire(S,'level',u,x)}
+function apply(S,e,x,m=1){for(let[k,v]of Object.entries(e||{})){v*=m;const d=x.d||'B';
+if(k=='p')power(S,v);else if(k=='pp'){S.p3-=v;S.p1+=v}
+else if(k=='bk'){if(v>0)S['b'+d]+=v;else for(;v<0;v++){let b=Object.keys(DIS).map(z=>'b'+z).sort((a,b)=>S[b]-S[a])[0];S[b]--}}
+else if(k=='sci')level(S,d,v,x);else if(DIS[k])level(S,k,v,x)
+else if(k=='sac'){if(S.p2<2*v)x.err.push('Power II needs 2 tokens per sacrifice');S.p2-=2*v;S.p3+=v}
+else if(k=='spade')x.note.push(`Use ${v} science spade(s)`)
+else if(k!='free'){S[k]=(S[k]||0)+v;if(v>0&&BLD.includes(k))fire(S,k=='pa'||k=='un'?'pu':k,v,x)}}}
+const neg=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k=='p'?'pp':k,-v]));
+const pay=(S,c,x)=>{for(const[k,v]of Object.entries(c||{}))apply(S,k=='pp'?{pp:v}:{[k]:-v},x)};
+function income(S,x){const p=P(),add=e=>apply(S,e,x);add(p.income);for(const b of BLD)p.buildings[b].income.slice(0,S[b]).forEach(add);add(F().income);add(C.bonus[S.bonus].income);S.held.forEach(h=>add(C[h[0]][h[1]].income));for(const d in DIS)if(S[d]>=9)add(C.scienceIncome[d])}
+function gain(S,list,i,x){const t=C[list][i];if(list=='competency'&&S.held.some(h=>h[0]==list&&h[1]==i))x.err.push('Duplicate competency');S.held.push([list,i]);apply(S,t.now,x);if(t.each)apply(S,{vp:t.each[1]*S[t.each[0]]},x)}
+function start(){const S={round:1,bonus:plan.bonus,held:[],used:[],p1:0,p2:0,p3:0};for(const k in NM)S[k]=S[k]||0;const x={err:[],note:[],d:'B'};
+if(plan.mode=='mid'){Object.assign(S,plan.mid)}else{S.vp=20;apply(S,P().start,x);apply(S,F().now,x);Object.assign(S,F().startBuildings||(F().name=='Monks'?{un:1}:{ws:2}));if(F().name=='Monks')x.note.push('Add your free competency with a Gain a tile step');apply(S,parse(plan.adj),x);income(S,x)}return[S,x]}
+function unused(S){const list=[['factions',plan.faction],['bonus',S.bonus],...S.held];return list.map(([l,i])=>{const t=C[l][i];return t&&(t.special??DEF[l].find(d=>d.name==t.name)?.special)}).filter(n=>n&&!S.used.includes(n)&&!(n=='Special: School to Guild'&&(S.sc<1||S.gu>=P().buildings.gu.max))&&!(n=='Special: free Guild upgrade'&&(S.ws<1||S.gu>=P().buildings.gu.max)))}
+function step(S,a){const x={err:[],note:[],d:a.d},p=P(),n=+a.n||0,before={...S};
+const once=(k,o)=>{if(o){if(S.used.includes(k))x.err.push('Already used this round: '+k);S.used.push(k)}};
+if(a.k=='terraform'){const q=C.spadeSources[a.o||0];once(q.name,q.once);let c=clone(q.cost);if(c.pp){c.pp-=F().discount||0;fire(S,'power',1,x)}pay(S,c,x);S.t-=Math.max(0,n-(q.gain.free||0))*p.spadeTools[S.terra];if(n)fire(S,'spade',n,x);if(a.w){pay(S,p.cost.ws,x);apply(S,{ws:1},x)}}
+if(a.k=='upgrade'){const b=a.b||'gu';pay(S,p.cost[b=='gu'&&a.w?'guNear':b],x);apply(S,{[b=='gu'?'ws':b=='un'?'sc':'gu']:-1,[b]:1},x);if(b=='pa')gain(S,'palace',a.o||0,x);if(b=='sc'||b=='un'){const l=a.n===''||a.n==null?3:n;level(S,a.d||'B',l,x);apply(S,{bk:3-l},x);gain(S,'competency',a.o||0,x);fire(S,'comp',1,x)}}
+if(a.k=='act'){const q=C.actions[a.o||0];once(q.name,q.once);let c=clone(q.cost);if(c.pp){c.pp-=F().discount||0;fire(S,'power',1,x)}pay(S,c,x);apply(S,q.gain,x)}
+if(a.k=='scholar'){const v=n||3;S.s--;if(v>1)S.placed++;level(S,a.d||'B',v,x);fire(S,'send',1,x)}
+if(a.k=='track'){const t=a.b||'sail',i=S[t];if(i>=(t=='sail'?3:2))x.err.push('Track already at the top');else{pay(S,p.cost[t],x);S[t]++;apply(S,p[t+'Reward'][i],x);fire(S,'track',1,x)}}
+if(a.k=='innov'){apply(S,{bk:-(a.n===''||a.n==null?5:n),c:S.pa?0:-5},x);gain(S,'innovation',a.o||0,x);fire(S,'innov',1,x)}
+if(a.k=='city'){const t=C.city[a.o||0];apply(S,t.now,x);S.city++;S.key++;fire(S,'city',1,x)}
+if(a.k=='tile')gain(S,a.b||'competency',a.o||0,x);
+if(a.k=='convert'){const q=C.conversions[a.o||0];for(let i=0;i<(n||1);i++){pay(S,q.cost,x);apply(S,q.gain,x)}}
+apply(S,parse(a.adj),x);if(a.border)fire(S,'border',1,x);if(a.river)fire(S,'river',1,x);
+if(a.k=='pass'){x.unused=unused(S);if(S.round==6)S.done=true;for(const s of[C.bonus[S.bonus],...S.held.map(h=>C[h[0]][h[1]])])for(const[k,v,m]of s.pass||[]){if(m)apply(S,{sci:S[k]},x);else apply(S,{vp:k=='low'?Math.min(S.B,S.L,S.E,S.M):v*S[k]},x)}
+x.end=clone(S);if(S.round<6){const[d,per,g]=C.score[plan.score[S.round-1]].bonus;apply(S,g,x,Math.floor((S[d]+(F().sciPlus||0))/per));S.round++;S.bonus=+a.o||0;S.c+=n;S.used=[];income(S,x);x.note.push('Income for round '+S.round+' applied')}}
+for(const k of['t','c','s','p3','bB','bL','bE','bM',...BLD])if(S[k]<0&&S[k]<before[k])x.err.push(`Short of ${-S[k]} ${NM[k]}`);
+for(const b of BLD)if(S[b]>p.buildings[b].max)x.err.push('No '+NM[b]+' left to build');
+if(S.s+S.placed>7&&S.s+S.placed>before.s+before.placed)x.err.push('More than 7 scholars');
+x.diff=Object.keys(NM).filter(k=>S[k]!=before[k]).map(k=>`${NM[k]} ${S[k]>before[k]?'+':''}${S[k]-before[k]}`).join(', ');return x}
+const h=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c.flat(Infinity));return e};
+const sel=(o,k,list,d=0)=>h('select',{onchange:e=>{o[k]=e.target.value;draw()}},list.map(([v,l])=>h('option',{value:v,textContent:l,selected:v==(o[k]??d)})));
+const names=l=>C[l].map((t,i)=>[i,t.name]);
+const inp=(o,k,ph,type='text')=>h('input',{type,placeholder:ph,title:ph,value:o[k]??'',onchange:e=>{o[k]=e.target.value;draw()}});
+const chk=(o,k,l)=>h('label',{},h('input',{type:'checkbox',checked:!!o[k],onchange:e=>{o[k]=e.target.checked;draw()}}),l);
+const btn=(l,f,on)=>h('button',{textContent:l,className:on?'on':'',onclick:()=>{f();draw()}});
+function fields(a){const D=Object.entries(DIS),o=l=>sel(a,'o',names(l));return({
+terraform:()=>[o('spadeSources'),inp(a,'n','Spades','number'),chk(a,'w','build Workshop'),a.w?[chk(a,'border','border hex'),chk(a,'river','by river')]:[]],
+upgrade:()=>{const b=a.b||'gu';return[sel(a,'b',[['gu','to Guild'],['sc','to School'],['pa','to Palace'],['un','to University']],'gu'),b=='gu'?chk(a,'w','neighbour discount'):b=='pa'?o('palace'):[o('competency'),sel(a,'d',D),sel(a,'n',[[3,'3 levels'],[2,'2 levels + 1 book'],[1,'1 level + 2 books']],3)]]},
+act:()=>[o('actions'),sel(a,'d',D)],scholar:()=>[sel(a,'d',D),sel(a,'n',[[3,'3 space'],[2,'2 space'],[1,'return for 1']],3)],
+track:()=>[sel(a,'b',[['sail','Sailing'],['terra','Terraforming']],'sail'),sel(a,'d',D)],
+innov:()=>[o('innovation'),inp(a,'n','Books (5)','number'),sel(a,'d',D)],city:()=>[o('city'),sel(a,'d',D)],
+tile:()=>{const l=a.b||'competency';return[sel(a,'b',['competency','palace','innovation'].map(v=>[v,v]),'competency'),o(l),sel(a,'d',D)]},
+convert:()=>[o('conversions'),inp(a,'n','Times','number'),sel(a,'d',D)],event:()=>[sel(a,'d',D)],
+pass:()=>['New bonus tile ',o('bonus'),inp(a,'n','Coins on it','number'),sel(a,'d',D)]})[a.k]()}
+const COLS=[['Score',[['vp','VP']]],['Supplies',[['t','Tools'],['c','Coins'],['s','Scholars']]],['Power bowls',[['p1','I'],['p2','II'],['p3','III']],'#6b2a6e'],['Books',[['bB','Bank'],['bL','Law'],['bE','Eng'],['bM','Med']]],['Science track',[['B','Bank'],['L','Law'],['E','Eng'],['M','Med']]],['Cities',[['city','Built'],['key','Free keys']]],['Tracks',[['sail','Sail'],['terra','Tools per spade']]],['Buildings on board',[['ws','Work­shop'],['gu','Guild'],['sc','School'],['pa','Palace'],['un','Univ.']]],['Scholars',[['placed','Placed']]]];
+const TINT={B:'#fdf0b8',L:'#d5e6fa',E:'#efdcc6',M:'#e9eeee'};
+const val=(S,k)=>k=='terra'?P().spadeTools[S.terra]:S[k];
+const cells=(S,old)=>COLS.flatMap(g=>g[1].map(([k],i)=>{const v=val(S,k),d=old?v-val(old,k):0,td=h('td',{className:(i?'':'g ')+(v<0?'neg':'')},h('b',{textContent:v}),h('small',{className:(k=='terra'?d<0:d>0)?'up':'down',textContent:d?(d>0?'+':'')+d:''}));const tint=TINT[k.slice(-1)];if(tint&&v>=0&&(g[0]=='Books'||g[0]=='Science track'))td.style.background=tint;return td}));
+const span=COLS.flatMap(g=>g[1]).length;
+function lock(a){const has=L=>L.some(z=>z===a||z.k=='fork'&&z.alts.some(v=>has(v.steps)));const L=plan.steps,inside=()=>{const f=L[L.length-1];return f?.k=='fork'&&f.alts.find(v=>has(v.steps))};
+if(inside()&&!confirm('Marking this as executed removes the other scenarios above it. This cannot be undone. Continue?'))return;
+for(let alt;alt=inside();)L.splice(L.length-1,1,...alt.steps);L.slice(0,L.indexOf(a)+1).forEach(z=>z.done=true)}
+const reopen=a=>plan.steps.slice(plan.steps.indexOf(a)).forEach(z=>delete z.done);
+const summary=a=>describe(a)+(a.k=='upgrade'&&(a.b=='sc'||a.b=='un')?`, ${DIS[a.d||'B']} (${a.n||3} level)`:a.k=='upgrade'&&a.w?', neighbour discount':'')+(a.border?', border hex':'')+(a.river?', by river':'')+(a.k=='pass'&&+a.n?`, ${a.n} coin(s) on it`:'')+(a.k=='innov'&&a.n?`, ${a.n} books`:'');
+function line(L,S,body,dirty,depth=0){const pad=el=>{el.style.paddingLeft=6+depth*14+'px';return el};
+L.forEach((a,i)=>{
+if(a.k=='fork'){const tabs=a.alts.map((alt,j)=>{const T=clone(S);const walk=l=>l.forEach(z=>z.k=='fork'?walk(z.alts[z.sel].steps):step(T,z));walk(alt.steps);return btn(`${alt.name}: ${T.vp} VP, ${T.c} coins, ${T.t} tools`,()=>a.sel=j,j==a.sel)});
+body.append(h('tr',{className:'fork'},pad(h('td',{className:'act'},h('div',{className:'row'},h('b',{},'Scenarios'),tabs),h('div',{className:'row tools'},btn('Rename',()=>{const v=prompt('Name',a.alts[a.sel].name);if(v)a.alts[a.sel].name=v}),btn('Delete',()=>{a.alts.splice(a.sel,1);a.sel=0;if(a.alts.length==1)L.splice(i,1,...a.alts[0].steps)}),btn('Keep only this one',()=>{if(confirm('Remove the other scenarios?'))L.splice(i,1,...a.alts[a.sel].steps)})))),h('td',{colSpan:span})));line(a.alts[a.sel].steps,S,body,dirty,depth+1);return}
+const r=S.round,old=clone(S),x=step(S,a),bad=x.err.length,open_=!L[i+1]?.done,move=j=>{if(L[j]&&L[j].k!='fork'&&!L[j].done)[L[i],L[j]]=[L[j],L[i]]};
+const tool=(l,title,f)=>Object.assign(btn(l,f),{title,ariaLabel:title});
+body.append(h('tr',{className:(a.done?'done ':'')+(bad?'bad ':dirty.v?'dep ':'')+(a.k=='pass'?'pass':'')},pad(h('td',{className:'act'},
+h('div',{className:'row'},h('b',{},`R${r}`),a.done?h('span',{textContent:'✓ '+summary(a)}):[sel(a,'k',Object.entries(TYPES)),fields(a)]),
+h('div',{className:'row tools'},a.done?tool('Reopen','Unlock this and later executed actions',()=>reopen(a)):[inp(a,'adj','Adjust: c+3 t-1 vp+2'),tool('✓ Executed','Lock this and all earlier actions',()=>lock(a)),tool('↑','Move up',()=>move(i-1)),tool('↓','Move down',()=>move(i+1)),tool('✕','Remove',()=>L.splice(i,1))],open_?[tool('+','Insert below',()=>L.splice(i+1,0,{k:'event'})),tool('Branch','Branch after this step',()=>{const n=L[i+1];if(n&&n.k=='fork'){n.alts.push({name:'Scenario '+n.alts.length,steps:[]});n.sel=n.alts.length-1}else{const tail=L.splice(i+1);L.push({k:'fork',sel:1,alts:[{name:'Main',steps:tail},{name:'Scenario 1',steps:clone(tail)}]})}})]:[]),
+x.err.map(e=>h('div',{className:'warn',textContent:'⚠ '+e})),x.note.map(e=>h('div',{textContent:e})),x.unused?.length?h('div',{className:'remind',textContent:`⚠ Unused in round ${r}: ${x.unused.join(', ')}`}):[],!bad&&dirty.v?h('div',{className:'warn',textContent:'Depends on an earlier problem'}):[])),cells(S,old)));if(bad)dirty.v=1});
+if(!L.length||L[L.length-1].k!='fork')body.append(h('tr',{},pad(h('td',{className:'act'},btn('Add action',()=>L.push({k:'terraform',w:true})),!S.done&&unused(S).length?h('div',{className:'remind',textContent:`Still unused in round ${S.round}: ${unused(S).join(', ')}`}):[])),h('td',{colSpan:span})))}
+const cmp={on:false,round:1};
+const paths=(L,n=[],acc=[])=>{const f=L[L.length-1];return f&&f.k=='fork'?f.alts.flatMap(a=>paths(a.steps,[...n,a.name],[...acc,...L.slice(0,-1)])):[{name:n.join(' › ')||'Plan',steps:[...acc,...L]}]};
+function describe(a){const n=(l,i)=>C[l][i||0]?.name,D=DIS[a.d||'B'];const t={terraform:()=>`${n('spadeSources',a.o)}, ${+a.n||0} spade(s)${a.w?' + Workshop':''}`,upgrade:()=>{const b=a.b||'gu';return`to ${NM[b]}${b=='pa'?': '+n('palace',a.o):b=='sc'||b=='un'?': '+n('competency',a.o):''}`},act:()=>n('actions',a.o),scholar:()=>`${D} (${a.n||3})`,track:()=>a.b=='terra'?'Terraforming':'Sailing',innov:()=>n('innovation',a.o),city:()=>n('city',a.o),tile:()=>n(a.b||'competency',a.o),convert:()=>`${n('conversions',a.o)} ×${+a.n||1}`,event:()=>'',pass:()=>'take '+n('bonus',a.o)}[a.k]();return`${TYPES[a.k]}${t?': '+t:''}${a.adj?' ['+a.adj+']':''}`}
+function forecast(end,a){const x={err:[],note:[],d:a?.d||'B'},T=clone(end);Object.assign(T,{p1:999,p2:0,p3:0});const A=clone(T);const[d,per,g]=C.score[plan.score[end.round-1]].bonus;apply(T,g,x,Math.floor((T[d]+(F().sciPlus||0))/per));const B=clone(T);T.round++;if(a)T.bonus=+a.o||0;T.used=[];income(T,x);
+const diff=(u,v)=>({...Object.fromEntries(Object.keys(NM).map(k=>[k,v[k]-u[k]])),power:u.p1-v.p1});return{bonus:diff(A,B),income:diff(B,T),notes:x.note}}
+function simulate(path,target){const[S]=start(),rounds={};let res=target==1?{end:clone(S),passed:true}:null,warn=0;const missed=[];
+for(const a of path.steps){const r=S.round,x=step(S,a);(rounds[r]=rounds[r]||[]).push(a);if(r<target){warn+=x.err.length;if(x.unused?.length)missed.push(`Round ${r} unused: ${x.unused.join(', ')}`)}if(r==target-1&&a.k=='pass')res={end:clone(S),passed:true,...forecast(x.end,a)}}
+if(!res&&S.round==target-1){const T=clone(S),a={k:'pass',o:T.bonus},x=step(T,a);res={end:T,passed:false,...forecast(x.end,a)}}
+if(res)Object.assign(res,{warn,missed});return{rounds,res}}
+function compare(app){const P_=paths(plan.steps),sims=P_.map(p=>simulate(p,cmp.round));
+const head=()=>h('thead',{},h('tr',{},h('th',{className:'act'}),P_.map(p=>h('th',{},p.name))));
+const table=rows=>h('div',{className:'wrap cmp'},h('table',{},head(),h('tbody',{},rows)));
+const row=(label,cellsOf,cls='')=>h('tr',{className:cls},h('td',{className:'act'},h('b',{},label)),sims.map((m,i)=>h('td',{},cellsOf(m,i))));
+const sec=t=>h('tr',{className:'sec'},h('th',{className:'act'},t),h('th',{colSpan:P_.length}));
+const acts=[1,2,3,4,5,6].filter(r=>sims.some(m=>m.rounds[r])).map(r=>row(`Round ${r}`,m=>(m.rounds[r]||[]).map(a=>h('div',{className:P_.every(p=>p.steps.includes(a))?'':'diff',textContent:describe(a)})),r==cmp.round?'sel':''));
+const value=(get)=>(m,i)=>{if(!m.res)return'—';const v=get(m.res),base=sims[0].res&&get(sims[0].res),d=i&&sims[0].res?v-base:0;return[h('b',{textContent:v}),h('small',{className:d>0?'up':'down',textContent:d?`${d>0?'+':''}${d} vs first`:''})]};
+const state=[row('Status',m=>!m.res?'Round not reached':[h('div',{textContent:cmp.round==1?'After setup':m.res.passed?`Round ${cmp.round-1} passed`:`Projected: round ${cmp.round-1} not passed yet, current bonus tile kept`}),m.res.warn?h('div',{className:'warn',textContent:`⚠ ${m.res.warn} warning(s)`}):[],m.res.missed.map(t=>h('div',{className:'remind',textContent:t}))])];
+for(const[g,list]of COLS){state.push(sec(g));for(const[k,l]of list)state.push(row(k=='terra'?l:NM[k],value(r=>val(r.end,k))))}
+state.push(row('Bonus tile',m=>m.res?C.bonus[m.res.end.bonus].name:'—'),row('Tiles held',m=>m.res?m.res.end.held.map(([l,i])=>h('div',{textContent:C[l][i].name})):'—'));
+if(cmp.round>1)for(const[key,title]of[['bonus',`Science bonus after round ${cmp.round-1}`],['income',`Income for round ${cmp.round}`]]){state.push(sec(title));for(const k of['vp','t','c','s','power','bB','bL','bE','bM','B','L','E','M'])if(sims.some(m=>m.res&&m.res[key][k]))state.push(row(k=='power'?'Power gained':DIS[k]?DIS[k]+' levels':NM[k],value(r=>r[key][k])))}
+if(cmp.round>1)state.push(row('Notes',m=>!m.res?'—':m.res.notes.map(t=>h('div',{textContent:t}))));
+app.append(h('h2',{},'Actions per round'),P_.length<2?h('p',{},'Use Branch on a step to create a second scenario.'):h('p',{},'Highlighted actions are not shared by all scenarios.'),table(acts),h('h2',{},'Game state at the start of actions, round ',h('select',{onchange:e=>{cmp.round=+e.target.value;draw()}},[1,2,3,4,5,6].map(r=>h('option',{value:r,textContent:r,selected:r==cmp.round})))),table(state))}
+let open=true;
+function draw(){const app=document.getElementById('app'),o=app.querySelector('.wrap'),pos=o?[o.scrollLeft,o.scrollTop]:[0,0];app.textContent='';try{localStorage.aoi=JSON.stringify({C,plan})}catch(e){}
+for(const k of['planning','faction','bonus'])plan[k]=+plan[k];
+if(cmp.on){compare(app);return}const [S,x]=start(),lab=(t,el)=>h('label',{className:'f'},t,el);
+const set=h('details',{open,ontoggle:e=>open=e.target.open},h('summary',{},`Setup: ${P().name}, ${F().name}`),h('div',{className:'grid'},lab('Start',sel(plan,'mode',[['setup','From setup'],['mid','Mid-game']])),lab('Terrain',sel(plan,'planning',names('planning'))),lab('Faction',sel(plan,'faction',names('factions'))),lab('Bonus tile',sel(plan,'bonus',names('bonus')))),
+h('div',{className:'grid'},plan.score.map((_,i)=>lab(`Round ${i+1} tile`,sel(plan.score,i,names('score')))),lab('Final tile',sel(plan,'final',names('final')))),
+h('div',{className:'grid'},plan.mode=='setup'?lab('Setup adjustment',inp(plan,'adj','e.g. B+1 bk+1')):['round',...Object.keys(NM)].map(k=>lab(NM[k]||'Round',h('input',{type:'number',value:plan.mid[k]??S[k],onchange:e=>{plan.mid[k]=+e.target.value;draw()}})))));
+const body=h('tbody',{},h('tr',{className:'pass'},h('td',{className:'act'},h('b',{},'Starting position'),x.note.map(e=>h('div',{textContent:e}))),cells(S)));
+const head=h('thead',{},h('tr',{},h('th',{className:'act',rowSpan:2},'Planned actions'),COLS.map(g=>{const th=h('th',{colSpan:g[1].length,className:'g'},g[0]);if(g[2])th.style.background=g[2];return th})),h('tr',{},COLS.flatMap(g=>g[1].map(c=>h('th',{},c[1])))));
+line(plan.steps,S,body,{v:0});const wrap=h('div',{className:'wrap'},h('table',{},head,body));app.append(set,wrap);[wrap.scrollLeft,wrap.scrollTop]=pos}
+function save(n,o){h('a',{download:n,href:URL.createObjectURL(new Blob([JSON.stringify(o,null,1)]))}).click()}
+function load(w){h('input',{type:'file',accept:'.json',onchange:async e=>{const oc=C,op=plan;try{const o=JSON.parse(await e.target.files[0].text());if(w=='set')C=o;else plan=o;draw()}catch(err){C=oc;plan=op;draw();alert('That file could not be read: '+err.message)}}}).click()}
+draw();
+</script>
