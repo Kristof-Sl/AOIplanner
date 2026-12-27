@@ -1,0 +1,2341 @@
+{
+ "planning": [
+  {
+   "name": "Desert",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Forest",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 4,
+    "p2": 8,
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Lake",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7,
+    "sail": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Mountain",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7
+   },
+   "income": {
+    "t": 1,
+    "c": 2
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 3
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Plains",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 5,
+    "p2": 7
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 1,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Swamp",
+   "start": {
+    "t": 3,
+    "c": 15,
+    "p1": 3,
+    "p2": 9,
+    "s": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  },
+  {
+   "name": "Wasteland",
+   "start": {
+    "t": 4,
+    "c": 15,
+    "p1": 5,
+    "p2": 7,
+    "bk": 1
+   },
+   "income": {
+    "t": 1
+   },
+   "buildings": {
+    "ws": {
+     "max": 9,
+     "income": [
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {},
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      },
+      {
+       "t": 1
+      }
+     ]
+    },
+    "gu": {
+     "max": 4,
+     "income": [
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 1,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      },
+      {
+       "p": 2,
+       "c": 2
+      }
+     ]
+    },
+    "sc": {
+     "max": 3,
+     "income": [
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      },
+      {
+       "s": 1
+      }
+     ]
+    },
+    "pa": {
+     "max": 1,
+     "income": [
+      {}
+     ]
+    },
+    "un": {
+     "max": 1,
+     "income": [
+      {
+       "s": 1
+      }
+     ]
+    }
+   },
+   "cost": {
+    "ws": {
+     "t": 1,
+     "c": 2
+    },
+    "gu": {
+     "t": 2,
+     "c": 6
+    },
+    "guNear": {
+     "t": 2,
+     "c": 3
+    },
+    "sc": {
+     "t": 3,
+     "c": 5
+    },
+    "pa": {
+     "t": 4,
+     "c": 6
+    },
+    "un": {
+     "t": 5,
+     "c": 8
+    },
+    "sail": {
+     "s": 1,
+     "c": 4
+    },
+    "terra": {
+     "s": 1,
+     "c": 5,
+     "t": 1
+    }
+   },
+   "spadeTools": [
+    3,
+    2,
+    1
+   ],
+   "sailReward": [
+    {
+     "vp": 2
+    },
+    {
+     "bk": 2
+    },
+    {
+     "vp": 4
+    }
+   ],
+   "terraReward": [
+    {
+     "bk": 2
+    },
+    {
+     "vp": 6
+    }
+   ]
+  }
+ ],
+ "factions": [
+  {
+   "name": "Blessed",
+   "now": {
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {},
+   "sciPlus": 3
+  },
+  {
+   "name": "Felines",
+   "now": {
+    "B": 1,
+    "M": 1
+   },
+   "income": {},
+   "on": {
+    "city": {
+     "sci": 3,
+     "bk": 1
+    }
+   }
+  },
+  {
+   "name": "Goblins",
+   "now": {
+    "B": 1,
+    "E": 1,
+    "t": 1
+   },
+   "income": {},
+   "on": {
+    "spade": {
+     "c": 2
+    }
+   }
+  },
+  {
+   "name": "Illusionists",
+   "now": {
+    "M": 2
+   },
+   "income": {},
+   "discount": 1,
+   "on": {
+    "power": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Inventors",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Lizards",
+   "now": {
+    "sci": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "Moles",
+   "now": {
+    "E": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "Monks",
+   "now": {
+    "L": 1
+   },
+   "income": {}
+  },
+  {
+   "name": "Navigators",
+   "now": {
+    "L": 3
+   },
+   "income": {}
+  },
+  {
+   "name": "Omar",
+   "now": {
+    "B": 1,
+    "E": 1
+   },
+   "income": {
+    "p": 2,
+    "c": 2
+   }
+  },
+  {
+   "name": "Philosophers",
+   "now": {
+    "B": 2
+   },
+   "income": {},
+   "on": {
+    "comp": {
+     "bk": 1
+    }
+   },
+   "special": "Philosophers: book"
+  },
+  {
+   "name": "Psychics",
+   "now": {
+    "B": 1,
+    "M": 1,
+    "t": 1
+   },
+   "income": {},
+   "special": "Psychics: 5 power"
+  }
+ ],
+ "score": [
+  {
+   "name": "Workshop / Law",
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   },
+   "bonus": [
+    "L",
+    3,
+    {
+     "s": 1
+    }
+   ]
+  },
+  {
+   "name": "Workshop / Banking",
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   },
+   "bonus": [
+    "B",
+    3,
+    {
+     "p": 4
+    }
+   ]
+  },
+  {
+   "name": "Guild / Law",
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   },
+   "bonus": [
+    "L",
+    3,
+    {
+     "bk": 1
+    }
+   ]
+  },
+  {
+   "name": "Guild / Medicine",
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   },
+   "bonus": [
+    "M",
+    4,
+    {
+     "spade": 1
+    }
+   ]
+  },
+  {
+   "name": "School / Banking",
+   "on": {
+    "sc": {
+     "vp": 4
+    }
+   },
+   "bonus": [
+    "B",
+    1,
+    {
+     "c": 1
+    }
+   ]
+  },
+  {
+   "name": "Palace-Univ / Medicine",
+   "on": {
+    "pu": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "M",
+    2,
+    {
+     "t": 1
+    }
+   ]
+  },
+  {
+   "name": "Palace-Univ / Banking",
+   "on": {
+    "pu": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "B",
+    2,
+    {
+     "t": 1
+    }
+   ]
+  },
+  {
+   "name": "Spades / Engineering",
+   "on": {
+    "spade": {
+     "vp": 2
+    }
+   },
+   "bonus": [
+    "E",
+    1,
+    {
+     "c": 1
+    }
+   ]
+  },
+  {
+   "name": "Science levels / Medicine",
+   "on": {
+    "level": {
+     "vp": 1
+    }
+   },
+   "bonus": [
+    "M",
+    3,
+    {
+     "bk": 1
+    }
+   ]
+  },
+  {
+   "name": "City / Engineering",
+   "on": {
+    "city": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "E",
+    4,
+    {
+     "spade": 1
+    }
+   ]
+  },
+  {
+   "name": "Tracks / Engineering",
+   "on": {
+    "track": {
+     "vp": 3
+    }
+   },
+   "bonus": [
+    "E",
+    3,
+    {
+     "s": 1
+    }
+   ]
+  },
+  {
+   "name": "Innovation / Law",
+   "on": {
+    "innov": {
+     "vp": 5
+    }
+   },
+   "bonus": [
+    "L",
+    2,
+    {
+     "p": 3
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "name": "Workshop 2",
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "School 4",
+   "on": {
+    "sc": {
+     "vp": 4
+    }
+   }
+  },
+  {
+   "name": "Border workshop 3",
+   "on": {
+    "border": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Guild 3",
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   }
+  }
+ ],
+ "bonus": [
+  {
+   "name": "River workshop +2, reach +1",
+   "now": {},
+   "income": {},
+   "on": {
+    "river": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "Scholar: send +2",
+   "now": {},
+   "income": {
+    "s": 1
+   },
+   "on": {
+    "send": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "Guild +3",
+   "now": {},
+   "income": {
+    "p": 3
+   },
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Pass: Palace/Univ 4",
+   "now": {},
+   "income": {
+    "t": 1
+   },
+   "pass": [
+    [
+     "pa",
+     4
+    ],
+    [
+     "un",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Special spade",
+   "now": {},
+   "income": {
+    "bk": 1
+   },
+   "special": "Bonus tile: 1 spade"
+  },
+  {
+   "name": "Special bridge",
+   "now": {},
+   "income": {
+    "bk": 1
+   },
+   "special": "Special: bridge"
+  },
+  {
+   "name": "Special +1 level",
+   "now": {},
+   "income": {
+    "t": 2
+   },
+   "special": "Special: +1 level"
+  },
+  {
+   "name": "Pass: level per School",
+   "now": {},
+   "income": {
+    "c": 4
+   },
+   "pass": [
+    [
+     "sc",
+     0,
+     "sci"
+    ]
+   ]
+  },
+  {
+   "name": "4 power + 2 coins",
+   "now": {},
+   "income": {
+    "p": 4,
+    "c": 2
+   }
+  },
+  {
+   "name": "6 coins",
+   "now": {},
+   "income": {
+    "c": 6
+   }
+  }
+ ],
+ "competency": [
+  {
+   "name": "Tool + level",
+   "now": {},
+   "income": {
+    "t": 1,
+    "sci": 1
+   }
+  },
+  {
+   "name": "3 VP + 2 coins",
+   "now": {},
+   "income": {
+    "vp": 3,
+    "c": 2
+   }
+  },
+  {
+   "name": "Book + 1 power",
+   "now": {},
+   "income": {
+    "bk": 1,
+    "p": 1
+   }
+  },
+  {
+   "name": "Once: tool, 5 VP, 2 coins",
+   "now": {
+    "t": 1,
+    "vp": 5,
+    "c": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "2 free spades (use Terraform)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Annexes",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Special: 4 power",
+   "now": {},
+   "income": {},
+   "special": "Special: 4 power"
+  },
+  {
+   "name": "Send scholar +2",
+   "now": {},
+   "income": {},
+   "on": {
+    "send": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "Border workshop +3",
+   "now": {},
+   "income": {},
+   "on": {
+    "border": {
+     "vp": 3
+    }
+   }
+  },
+  {
+   "name": "Neutral Tower",
+   "now": {},
+   "income": {
+    "p": 2,
+    "c": 2
+   }
+  },
+  {
+   "name": "Pass: 2 VP per city",
+   "now": {},
+   "income": {},
+   "pass": [
+    [
+     "city",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Pass: VP = lowest science",
+   "now": {},
+   "income": {},
+   "pass": [
+    [
+     "low",
+     1
+    ]
+   ]
+  }
+ ],
+ "palace": [
+  {
+   "name": "1. 5 power, special 2 tools",
+   "now": {},
+   "income": {
+    "p": 5
+   },
+   "special": "Special: 2 tools"
+  },
+  {
+   "name": "2. Special 2 spades",
+   "now": {},
+   "income": {},
+   "special": "Palace: 2 spades"
+  },
+  {
+   "name": "3. Downgrade School",
+   "now": {},
+   "income": {
+    "p": 2
+   },
+   "special": "Special: School to Guild"
+  },
+  {
+   "name": "4. Free Guild upgrade",
+   "now": {},
+   "income": {
+    "p": 2
+   },
+   "special": "Special: free Guild upgrade"
+  },
+  {
+   "name": "5. Free Competency",
+   "now": {},
+   "income": {
+    "p": 4
+   }
+  },
+  {
+   "name": "6. Special +2 levels",
+   "now": {},
+   "income": {
+    "p": 2,
+    "bk": 1
+   },
+   "special": "Special: +2 levels"
+  },
+  {
+   "name": "7. Pass: School 3",
+   "now": {},
+   "income": {
+    "p": 4
+   },
+   "pass": [
+    [
+     "sc",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "8. City at power 6",
+   "now": {},
+   "income": {
+    "c": 2,
+    "p": 2,
+    "t": 1
+   }
+  },
+  {
+   "name": "9. Flight",
+   "now": {},
+   "income": {
+    "s": 1
+   }
+  },
+  {
+   "name": "10. 12 power, 2 books",
+   "now": {
+    "p": 12,
+    "bk": 2
+   },
+   "income": {
+    "c": 6
+   }
+  },
+  {
+   "name": "11. Free City tile",
+   "now": {},
+   "income": {
+    "t": 1
+   }
+  },
+  {
+   "name": "12. Workshop +2",
+   "now": {},
+   "income": {
+    "p": 8
+   },
+   "on": {
+    "ws": {
+     "vp": 2
+    }
+   }
+  },
+  {
+   "name": "13. Special book + 3 coins",
+   "now": {},
+   "income": {},
+   "on": {
+    "gu": {
+     "vp": 3
+    }
+   },
+   "special": "Special: book + 3 coins"
+  },
+  {
+   "name": "14. 2 Sailing",
+   "now": {},
+   "income": {
+    "p": 6
+   }
+  },
+  {
+   "name": "15. Spades, bridges, books",
+   "now": {
+    "bk": 2
+   },
+   "income": {
+    "p": 6
+   }
+  },
+  {
+   "name": "16. Free Guild placement",
+   "now": {},
+   "income": {
+    "p": 2,
+    "bk": 1
+   }
+  },
+  {
+   "name": "17. 10 VP",
+   "now": {
+    "vp": 10
+   },
+   "income": {
+    "p": 2
+   }
+  }
+ ],
+ "innovation": [
+  {
+   "name": "Deus Ex Machina",
+   "now": {
+    "bk": 1,
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {},
+   "special": "Deus Ex: 1 spade"
+  },
+  {
+   "name": "Trading Routes",
+   "now": {},
+   "income": {},
+   "pass": [
+    [
+     "gu",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Professors",
+   "now": {},
+   "income": {},
+   "special": "Special: Professors"
+  },
+  {
+   "name": "Architecture (add levels by hand)",
+   "now": {
+    "vp": 10
+   },
+   "income": {}
+  },
+  {
+   "name": "Census (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Colleges",
+   "now": {},
+   "income": {},
+   "each": [
+    "sc",
+    5
+   ]
+  },
+  {
+   "name": "Communications (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "League of Cities",
+   "now": {},
+   "income": {},
+   "each": [
+    "city",
+    5
+   ]
+  },
+  {
+   "name": "Libraries (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Sewerage",
+   "now": {},
+   "income": {},
+   "each": [
+    "ws",
+    2
+   ]
+  },
+  {
+   "name": "Steam Power",
+   "now": {
+    "s": 1
+   },
+   "income": {}
+  },
+  {
+   "name": "Steel (add VP by hand)",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Neutral Workshop",
+   "now": {},
+   "income": {
+    "t": 3
+   }
+  },
+  {
+   "name": "Neutral Guild",
+   "now": {},
+   "income": {
+    "c": 5
+   }
+  },
+  {
+   "name": "Neutral School",
+   "now": {},
+   "income": {}
+  },
+  {
+   "name": "Neutral University",
+   "now": {},
+   "income": {
+    "vp": 2
+   }
+  },
+  {
+   "name": "Neutral Palace",
+   "now": {},
+   "income": {
+    "p": 4
+   }
+  },
+  {
+   "name": "Neutral Monument",
+   "now": {
+    "vp": 7
+   },
+   "income": {}
+  }
+ ],
+ "city": [
+  {
+   "name": "4 VP, 3 tools",
+   "now": {
+    "vp": 4,
+    "t": 3
+   },
+   "income": {}
+  },
+  {
+   "name": "5 VP, 2 books",
+   "now": {
+    "vp": 5,
+    "bk": 2
+   },
+   "income": {}
+  },
+  {
+   "name": "8 VP, 8 power",
+   "now": {
+    "vp": 8,
+    "p": 8
+   },
+   "income": {}
+  },
+  {
+   "name": "5 VP, 2 spades",
+   "now": {
+    "vp": 5
+   },
+   "income": {}
+  },
+  {
+   "name": "6 VP, 6 coins",
+   "now": {
+    "vp": 6,
+    "c": 6
+   },
+   "income": {}
+  },
+  {
+   "name": "8 VP, scholar",
+   "now": {
+    "vp": 8,
+    "s": 1
+   },
+   "income": {}
+  },
+  {
+   "name": "7 VP, all levels",
+   "now": {
+    "vp": 7,
+    "B": 1,
+    "L": 1,
+    "E": 1,
+    "M": 1
+   },
+   "income": {}
+  }
+ ],
+ "actions": [
+  {
+   "name": "Power: bridge",
+   "cost": {
+    "pp": 3
+   },
+   "gain": {},
+   "once": true
+  },
+  {
+   "name": "Power: scholar",
+   "cost": {
+    "pp": 3
+   },
+   "gain": {
+    "s": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Power: 2 tools",
+   "cost": {
+    "pp": 4
+   },
+   "gain": {
+    "t": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Power: 7 coins",
+   "cost": {
+    "pp": 4
+   },
+   "gain": {
+    "c": 7
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 5 power",
+   "cost": {
+    "bk": 1
+   },
+   "gain": {
+    "p": 5
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 2 levels",
+   "cost": {
+    "bk": 1
+   },
+   "gain": {
+    "sci": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 6 coins",
+   "cost": {
+    "bk": 2
+   },
+   "gain": {
+    "c": 6
+   },
+   "once": true
+  },
+  {
+   "name": "Book: Workshop to Guild",
+   "cost": {
+    "bk": 2
+   },
+   "gain": {
+    "ws": -1,
+    "gu": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 2 VP per Guild (add VP)",
+   "cost": {
+    "bk": 2
+   },
+   "gain": {},
+   "once": true
+  },
+  {
+   "name": "Special: 2 tools",
+   "cost": {},
+   "gain": {
+    "t": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Special: 4 power",
+   "cost": {},
+   "gain": {
+    "p": 4
+   },
+   "once": true
+  },
+  {
+   "name": "Special: +1 level",
+   "cost": {},
+   "gain": {
+    "sci": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Special: +2 levels",
+   "cost": {},
+   "gain": {
+    "sci": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Special: bridge",
+   "cost": {},
+   "gain": {},
+   "once": true
+  },
+  {
+   "name": "Special: Professors",
+   "cost": {},
+   "gain": {
+    "s": 1,
+    "vp": 3
+   },
+   "once": true
+  },
+  {
+   "name": "Special: book + 3 coins",
+   "cost": {},
+   "gain": {
+    "bk": 1,
+    "c": 3
+   },
+   "once": true
+  },
+  {
+   "name": "Special: free Guild upgrade",
+   "cost": {},
+   "gain": {
+    "ws": -1,
+    "gu": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Special: School to Guild",
+   "cost": {},
+   "gain": {
+    "sc": -1,
+    "gu": 1,
+    "vp": 3,
+    "t": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Psychics: 5 power",
+   "cost": {},
+   "gain": {
+    "p": 5
+   },
+   "once": true
+  },
+  {
+   "name": "Philosophers: book",
+   "cost": {},
+   "gain": {
+    "bk": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Moles: tunnel",
+   "cost": {
+    "t": 1
+   },
+   "gain": {
+    "vp": 4
+   },
+   "once": false
+  },
+  {
+   "name": "Flight",
+   "cost": {
+    "s": 1
+   },
+   "gain": {
+    "vp": 5
+   },
+   "once": false
+  }
+ ],
+ "spadeSources": [
+  {
+   "name": "Tools only",
+   "cost": {},
+   "gain": {},
+   "once": false
+  },
+  {
+   "name": "Power: 1 spade",
+   "cost": {
+    "pp": 4
+   },
+   "gain": {
+    "free": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Power: 2 spades",
+   "cost": {
+    "pp": 6
+   },
+   "gain": {
+    "free": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Book: 3 spades",
+   "cost": {
+    "bk": 3
+   },
+   "gain": {
+    "free": 3
+   },
+   "once": true
+  },
+  {
+   "name": "Bonus tile: 1 spade",
+   "cost": {},
+   "gain": {
+    "free": 1
+   },
+   "once": true
+  },
+  {
+   "name": "Palace: 2 spades",
+   "cost": {},
+   "gain": {
+    "free": 2
+   },
+   "once": true
+  },
+  {
+   "name": "Deus Ex: 1 spade",
+   "cost": {},
+   "gain": {
+    "free": 1
+   },
+   "once": true
+  },
+  {
+   "name": "City / Competency: 2 free",
+   "cost": {},
+   "gain": {
+    "free": 2
+   },
+   "once": false
+  },
+  {
+   "name": "Science bonus spades",
+   "cost": {},
+   "gain": {
+    "free": 1
+   },
+   "once": false
+  }
+ ],
+ "conversions": [
+  {
+   "name": "5 power → scholar",
+   "cost": {
+    "pp": 5
+   },
+   "gain": {
+    "s": 1
+   },
+   "once": false
+  },
+  {
+   "name": "5 power → book",
+   "cost": {
+    "pp": 5
+   },
+   "gain": {
+    "bk": 1
+   },
+   "once": false
+  },
+  {
+   "name": "3 power → tool",
+   "cost": {
+    "pp": 3
+   },
+   "gain": {
+    "t": 1
+   },
+   "once": false
+  },
+  {
+   "name": "1 power → coin",
+   "cost": {
+    "pp": 1
+   },
+   "gain": {
+    "c": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Scholar → tool",
+   "cost": {
+    "s": 1
+   },
+   "gain": {
+    "t": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Tool → coin",
+   "cost": {
+    "t": 1
+   },
+   "gain": {
+    "c": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Book → coin",
+   "cost": {
+    "bk": 1
+   },
+   "gain": {
+    "c": 1
+   },
+   "once": false
+  },
+  {
+   "name": "Sacrifice power",
+   "cost": {},
+   "gain": {
+    "sac": 1
+   },
+   "once": false
+  }
+ ],
+ "sciencePower": {
+  "3": 1,
+  "5": 2,
+  "7": 2,
+  "12": 3
+ },
+ "scienceIncome": {
+  "B": {
+   "c": 3
+  },
+  "L": {
+   "p": 6
+  },
+  "E": {
+   "t": 1
+  },
+  "M": {
+   "vp": 3
+  }
+ }
+}

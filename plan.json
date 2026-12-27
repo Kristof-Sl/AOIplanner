@@ -1,0 +1,82 @@
+{
+ "mode": "setup",
+ "planning": 5,
+ "faction": 10,
+ "bonus": 3,
+ "score": [
+  "10",
+  "5",
+  "1",
+  "0",
+  "11",
+  "9"
+ ],
+ "final": "2",
+ "adj": "",
+ "mid": {
+  "round": 1
+ },
+ "steps": [
+  {
+   "k": "event",
+   "done": true
+  },
+  {
+   "k": "scholar",
+   "w": true,
+   "d": "E",
+   "done": true
+  },
+  {
+   "k": "terraform",
+   "w": true,
+   "n": "1",
+   "river": true,
+   "done": true
+  },
+  {
+   "k": "upgrade",
+   "w": false
+  },
+  {
+   "k": "act",
+   "w": true,
+   "o": "19",
+   "d": "L"
+  },
+  {
+   "k": "pass",
+   "w": true,
+   "o": "1",
+   "n": "1",
+   "d": "B"
+  },
+  {
+   "k": "upgrade",
+   "w": true,
+   "b": "pa",
+   "o": "5"
+  },
+  {
+   "k": "scholar",
+   "d": "M"
+  },
+  {
+   "k": "act",
+   "o": "12",
+   "d": "M"
+  },
+  {
+   "k": "act",
+   "o": "19",
+   "d": "L"
+  },
+  {
+   "k": "pass",
+   "w": true,
+   "o": "9",
+   "n": "1",
+   "d": "L"
+  }
+ ]
+}
